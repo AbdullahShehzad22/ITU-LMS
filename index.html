@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITU LMS — Student Project</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- AUTH VIEW -->
+  <section id="auth-view" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="brand">
+        <span class="brand-badge">ITU</span>
+        <div>
+          <h1>ITU LMS</h1>
+          <p class="subtitle">Student-developed project · CS150 Lab 14</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tab-login" class="tab active" type="button">Log In</button>
+        <button id="tab-register" class="tab" type="button">Register</button>
+      </div>
+
+      <form id="auth-form">
+        <div class="field" id="name-field" style="display: none;">
+          <label for="auth-name">Full Name</label>
+          <input id="auth-name" type="text" placeholder="e.g. Abdullah Shahzad" />
+        </div>
+        <div class="field">
+          <label for="auth-email">Email</label>
+          <input id="auth-email" type="email" placeholder="name@itu.edu.pk" required />
+        </div>
+        <div class="field">
+          <label for="auth-password">Password</label>
+          <input id="auth-password" type="password" placeholder="Enter password" required minlength="6" />
+        </div>
+        <button id="auth-submit" class="btn primary full" type="submit">Log In</button>
+        <p id="auth-message" class="form-message"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- MAIN APP VIEW -->
+  <div id="app-view" class="app-layout" style="display: none;">
+    <header class="topbar">
+      <div class="brand-inline">
+        <span class="brand-badge small">ITU</span>
+        <span>ITU LMS</span>
+      </div>
+      <nav class="nav-links" id="nav-links">
+        <button class="nav-btn active" data-page="dashboard" type="button">Dashboard</button>
+        <button class="nav-btn" data-page="courses" type="button">Courses</button>
+        <button class="nav-btn" data-page="assignments" type="button">Assignments</button>
+      </nav>
+      <div class="user-menu">
+        <span id="user-display" class="user-name">Student</span>
+        <button id="logout-btn" class="btn ghost small" type="button">Log Out</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- DASHBOARD -->
+      <section id="page-dashboard" class="page active">
+        <div class="page-header">
+          <h2>Dashboard</h2>
+          <p class="muted">Overview of your ITU courses and upcoming deadlines.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Courses</span>
+            <strong id="stat-courses">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Pending Assignments</span>
+            <strong id="stat-pending">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Completed</span>
+            <strong id="stat-completed">0</strong>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <h3>Active Courses</h3>
+            <div id="dashboard-courses" class="mini-list"></div>
+          </div>
+          <div class="panel">
+            <h3>Upcoming Assignments</h3>
+            <div id="dashboard-assignments" class="mini-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COURSES -->
+      <section id="page-courses" class="page">
+        <div class="page-header row-between">
+          <div>
+            <h2>Courses</h2>
+            <p class="muted">Browse and manage courses for the current semester.</p>
+          </div>
+          <button id="toggle-course-form" class="btn primary" type="button">+ Add Course</button>
+        </div>
+
+        <form id="course-form" class="panel form-grid" style="display: none;">
+          <input id="course-code" type="text" placeholder="Course Code (e.g. CS150)" required />
+          <input id="course-name" type="text" placeholder="Course Name" required />
+          <input id="course-instructor" type="text" placeholder="Instructor Name" required />
+          <textarea id="course-desc" rows="2" placeholder="Course description..." required></textarea>
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Save Course</button>
+            <button id="cancel-course-form" class="btn ghost" type="button">Cancel</button>
+          </div>
+        </form>
+
+        <div id="courses-grid" class="cards-grid"></div>
+      </section>
+
+      <!-- COURSE DETAILS -->
+      <section id="page-course-details" class="page">
+        <button id="back-to-courses" class="btn ghost small" type="button">← Back to Courses</button>
+        <div id="course-detail-header" class="panel detail-hero"></div>
+        <div class="panel">
+          <h3>Course Assignments</h3>
+          <div id="course-detail-assignments" class="mini-list"></div>
+        </div>
+      </section>
+
+      <!-- ASSIGNMENTS -->
+      <section id="page-assignments" class="page">
+        <div class="page-header row-between">
+          <div>
+            <h2>Assignments</h2>
+            <p class="muted">Create tasks, track deadlines, and mark work complete.</p>
+          </div>
+          <button id="toggle-assignment-form" class="btn primary" type="button">+ Add Assignment</button>
+        </div>
+
+        <form id="assignment-form" class="panel form-grid" style="display: none;">
+          <select id="assign-course" required></select>
+          <input id="assign-title" type="text" placeholder="Assignment Title" required />
+          <input id="assign-due" type="date" required />
+          <textarea id="assign-desc" rows="2" placeholder="Instructions or details..." required></textarea>
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Save Assignment</button>
+            <button id="cancel-assignment-form" class="btn ghost" type="button">Cancel</button>
+          </div>
+        </form>
+
+        <div id="assignments-list" class="assignment-stack"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Student-developed project for CS150 Lab 14 · Not an official Information Technology University system.
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
