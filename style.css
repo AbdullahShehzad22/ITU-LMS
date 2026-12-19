@@ -251,3 +251,8 @@
     border-top: 1px solid var(--border);
     background: var(--surface);
   }
+
+  .search-input {
+    margin-bottom: 16px;
+    max-width: 420px;
+  }

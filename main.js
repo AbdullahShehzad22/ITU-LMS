@@ -41,6 +41,11 @@ let courses = [];
 let assignments = [];
 let completedIds = new Set();
 let selectedCourseId = null;
+let courseSearchQuery = "";
+document.getElementById("course-search")?.addEventListener("input", (e) => {
+  courseSearchQuery = e.target.value.trim().toLowerCase();
+  renderAll();
+});
 
 function escapeHtml(text) {
   return String(text ?? "")
@@ -403,25 +408,36 @@ function renderAll() {
         .join("")
     : `<p class="muted">No upcoming assignments.</p>`;
 
-  document.getElementById("courses-grid").innerHTML = courses.length
-    ? courses
-        .map((c) => {
-          const isOwner = c.createdBy === currentUser?.uid;
-          return `
-            <div class="course-card">
-              <span class="course-code">${escapeHtml(c.code)}</span>
-              <h3>${escapeHtml(c.name)}</h3>
-              <p class="muted">Instructor: ${escapeHtml(c.instructor)}</p>
-              <p>${escapeHtml(c.description)}</p>
-              <div class="form-actions" style="margin-top:auto;">
-                <button class="btn ghost small" data-action="open-course" data-id="${escapeHtml(c.id)}">View Details</button>
-                ${isOwner ? `<button class="btn ghost small" data-action="delete-course" data-id="${escapeHtml(c.id)}">Delete</button>` : ""}
-              </div>
+  const filteredCourses = courses.filter((c) => {
+  if (!courseSearchQuery) return true;
+  return [c.code, c.name, c.instructor, c.description].some((val) =>
+    String(val || "").toLowerCase().includes(courseSearchQuery)
+  );
+});
+
+document.getElementById("courses-grid").innerHTML = filteredCourses.length
+  ? filteredCourses
+      .map((c) => {
+        const isOwner = c.createdBy === currentUser?.uid;
+        return `
+          <div class="course-card">
+            <span class="course-code">${escapeHtml(c.code)}</span>
+            <h3>${escapeHtml(c.name)}</h3>
+            <p class="muted">Instructor: ${escapeHtml(c.instructor)}</p>
+            <p>${escapeHtml(c.description)}</p>
+            <div class="form-actions" style="margin-top:auto;">
+              <button class="btn ghost small" data-action="open-course" data-id="${escapeHtml(c.id)}">View Details</button>
+              ${isOwner ? `<button class="btn ghost small" data-action="delete-course" data-id="${escapeHtml(c.id)}">Delete</button>` : ""}
             </div>
-          `;
-        })
-        .join("")
-    : `<p class="muted">No courses yet. Click <strong>+ Add Course</strong> to create your first ITU course.</p>`;
+          </div>
+        `;
+      })
+      .join("")
+  : `<p class="muted">${
+      courses.length
+        ? "No courses match your search."
+        : "No courses yet. Click <strong>+ Add Course</strong> to create your first ITU course."
+    }</p>`;
 
   document.getElementById("assign-course").innerHTML = courses.length
     ? courses
